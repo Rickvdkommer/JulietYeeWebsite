@@ -3,54 +3,51 @@ import './App.css'
 function App() {
   return (
     <div className="ink-wash-site">
-      {/*
-        Background: exported directly from .pen file as a single image.
-        This is the full ink wash atmosphere (mountains, mist, moon, pine trees).
-        Total design height: 4654px at 1440px width.
-      */}
-      <img
-        className="ink-wash-bg"
-        src="/images/ink-wash-bg.png"
-        alt=""
-        aria-hidden="true"
-      />
+      {/* ─── Hero Section ───
+           Background: bg-hero.png (0–950px slice of ink wash) */}
+      <section className="section-hero">
+        <img
+          className="section-bg"
+          src="/images/bg-hero.png"
+          alt=""
+          aria-hidden="true"
+        />
+        <div className="section-content">
+          <nav className="nav-bar">
+            <div className="logo">
+              <span className="logo-text">JULIET EMMA</span>
+              <span className="logo-dot">.</span>
+            </div>
+            <div className="nav-divider" />
+            <a href="#services" className="explore-btn">EXPLORE</a>
+          </nav>
 
-      {/* Paper grain texture overlay — exported from .pen */}
-      <div
-        className="paper-grain"
-        style={{ backgroundImage: 'url(/images/paper-grain.png)' }}
-        aria-hidden="true"
-      />
-
-      {/* Content Layer */}
-      <div className="content-layer">
-        {/* ─── Navigation ─── */}
-        <nav className="nav-bar">
-          <div className="logo">
-            <span className="logo-text">JULIET EMMA</span>
-            <span className="logo-dot">.</span>
+          <div className="hero-inner">
+            <h1 className="main-title">JULIET EMMA.</h1>
+            <div className="center-divider" />
+            <p className="hookline">
+              Strategic Fashion Brand &amp; Marketing Consultant.
+            </p>
+            <img
+              className="red-seal"
+              src="/images/red-seal.png"
+              alt=""
+              aria-hidden="true"
+            />
           </div>
-          <div className="nav-divider" />
-          <a href="#services" className="explore-btn">EXPLORE</a>
-        </nav>
+        </div>
+      </section>
 
-        {/* ─── Hero Section (0–950px) ─── */}
-        <section className="hero-section">
-          <h1 className="main-title">JULIET EMMA.</h1>
-          <div className="center-divider" />
-          <p className="hookline">
-            Strategic Fashion Brand &amp; Marketing Consultant.
-          </p>
-          <img
-            className="red-seal"
-            src="/images/red-seal.png"
-            alt=""
-            aria-hidden="true"
-          />
-        </section>
-
-        {/* ─── About + Philosophy (950–2350px) ─── */}
-        <section className="about-philosophy-section">
+      {/* ─── About + Philosophy Section ───
+           Background: bg-about.png (950–2350px slice of ink wash) */}
+      <section className="section-about">
+        <img
+          className="section-bg"
+          src="/images/bg-about.png"
+          alt=""
+          aria-hidden="true"
+        />
+        <div className="section-content">
           <div className="about-area">
             <div className="portrait-container">
               <img
@@ -129,10 +126,19 @@ function App() {
               </p>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* ─── Services (2350–3327px) ─── */}
-        <section id="services" className="services-section">
+      {/* ─── Services Section ───
+           Background: bg-services.png (2350–3327px slice of ink wash) */}
+      <section id="services" className="section-services">
+        <img
+          className="section-bg"
+          src="/images/bg-services.png"
+          alt=""
+          aria-hidden="true"
+        />
+        <div className="section-content services-section">
           <div className="services-header">
             <div className="section-title centered">
               <h2>Services</h2>
@@ -215,60 +221,59 @@ function App() {
               </div>
             </article>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* ─── Transition Gradient ───
-             Exported from EV1En: 1440×900 gradient from paper to forest-green.
-             No text baked in — just the gradient. */}
-        <section className="transition-section">
-          <img
-            className="transition-gradient-bg"
-            src="/images/transition-gradient.png"
-            alt=""
-            aria-hidden="true"
-          />
-          <p className="transition-quote">Follow the thread.</p>
-        </section>
+      {/* ─── Transition ───
+           Background: bg-transition.png (gradient from paper to forest-green)
+           OR transition-gradient.png (already exported from EV1En) */}
+      <section className="section-transition">
+        <img
+          className="section-bg"
+          src="/images/transition-gradient.png"
+          alt=""
+          aria-hidden="true"
+        />
+        <p className="transition-quote">Follow the thread.</p>
+      </section>
 
-        {/* ─── Footer ───
-             Background color matches bottom of transition gradient (#1B3022).
-             All text is HTML — no baked-in image text. */}
-        <footer className="footer">
-          <div className="footer-content">
-            <div className="section-title centered">
-              <h2 className="contact-title">Contact</h2>
-              <span className="title-dot sage">.</span>
-            </div>
-            <div className="contact-divider" />
-            <p className="contact-body">
-              Ready to elevate your brand? Let&rsquo;s start a conversation.
-            </p>
-            <div className="button-row">
-              <a
-                href="mailto:hello@julietemma.com"
-                className="cta-btn ghost-light"
-              >
-                GET IN TOUCH
-              </a>
-              <button className="cta-btn ghost-sage">VIEW WORK</button>
-            </div>
-            <div className="contact-info">
-              <span>hello@julietemma.com</span>
-              <span className="separator">·</span>
-              <span>Auckland, New Zealand</span>
-              <span className="separator">·</span>
-              <span>@julietemma</span>
-            </div>
-            <div className="footer-line" />
-            <p className="copyright">
-              © 2026 JULIET EMMA. All rights reserved.
-            </p>
+      {/* ─── Footer ───
+           Solid #1B3022 background — seamlessly continues from transition gradient bottom */}
+      <footer className="footer">
+        <div className="footer-content">
+          <div className="section-title centered">
+            <h2 className="contact-title">Contact</h2>
+            <span className="title-dot sage">.</span>
           </div>
-          <span className="calligraphy-accent" aria-hidden="true">
-            水墨
-          </span>
-        </footer>
-      </div>
+          <div className="contact-divider" />
+          <p className="contact-body">
+            Ready to elevate your brand? Let&rsquo;s start a conversation.
+          </p>
+          <div className="button-row">
+            <a
+              href="mailto:hello@julietemma.com"
+              className="cta-btn ghost-light"
+            >
+              GET IN TOUCH
+            </a>
+            <button className="cta-btn ghost-sage">VIEW WORK</button>
+          </div>
+          <div className="contact-info">
+            <span>hello@julietemma.com</span>
+            <span className="separator">·</span>
+            <span>Auckland, New Zealand</span>
+            <span className="separator">·</span>
+            <span>@julietemma</span>
+          </div>
+          <div className="footer-line" />
+          <p className="copyright">
+            © 2026 JULIET EMMA. All rights reserved.
+          </p>
+        </div>
+        <span className="calligraphy-accent" aria-hidden="true">
+          水墨
+        </span>
+      </footer>
     </div>
   )
 }

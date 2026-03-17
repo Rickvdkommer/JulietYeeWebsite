@@ -1,42 +1,28 @@
 /* ═══════════════════════════════════════════════════════════════
    Juliet Emma — Ink Wash Redesign
 
-   Design tokens pulled directly from .pen file get_variables():
-     paper-white: #FAFAFA
-     forest-green: #1B3022
-     muted-sage: #A3B18A
-     light-sage: #A3B18A33
-     ink-black: #000000
-     font-primary: #000000
-     font-secondary: #555555
-     font-white: #FAFAFA
-     divider-green: #1B302280
-     spacing-sm/md/lg/xl/xxl: 8/16/32/64/120
-     margin: 120
-     gutter: 32
+   Design tokens from .pen file get_variables():
+     paper-white: #F4F1EA (frame fill), forest-green: #1B3022,
+     muted-sage: #A3B18A, font-primary: #000000,
+     font-secondary: #555555, font-white: #FAFAFA
 
-   Layout from snapshot_layout():
-     Full canvas: 1440 × 4654
-     Hero: 0–950px
-     About+Philosophy: 950–2350px
-     Services: 2350–3327px
-     Transition+Footer: 3120–4656px
+   Architecture: Per-section backgrounds.
+   Each section has its own background image slice exported from
+   the .pen file, so content height changes don't misalign graphics.
    ═══════════════════════════════════════════════════════════════ */
 
 :root {
-  /* Colors — exact from .pen variables */
-  --paper-white: #F4F1EA;       /* frame fill on 8uHqf */
-  --paper-light: #FAFAFA;       /* $paper-white variable */
-  --forest-green: #1B3022;      /* $forest-green */
-  --muted-sage: #A3B18A;        /* $muted-sage */
-  --light-sage: #A3B18A33;      /* $light-sage */
-  --ink-black: #000000;         /* $ink-black */
-  --font-primary: #000000;      /* $font-primary */
-  --font-secondary: #555555;    /* $font-secondary */
-  --font-white: #FAFAFA;        /* $font-white */
-  --divider-green: #1B302280;   /* $divider-green */
+  --paper-white: #F4F1EA;
+  --paper-light: #FAFAFA;
+  --forest-green: #1B3022;
+  --muted-sage: #A3B18A;
+  --light-sage: #A3B18A33;
+  --ink-black: #000000;
+  --font-primary: #000000;
+  --font-secondary: #555555;
+  --font-white: #FAFAFA;
+  --divider-green: #1B302280;
 
-  /* Spacing — exact from .pen variables */
   --spacing-sm: 8px;
   --spacing-md: 16px;
   --spacing-lg: 32px;
@@ -45,23 +31,13 @@
   --margin: 120px;
   --gutter: 32px;
 
-  /* Typography — exact from .pen node properties */
   --font-display: 'Cormorant Garamond', Georgia, serif;
   --font-body: 'Inter', system-ui, sans-serif;
   --font-seal: 'Noto Serif SC', serif;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
@@ -72,97 +48,62 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-#root {
-  width: 100%;
-  max-width: 100%;
-  margin: 0;
-  border: none;
-  text-align: left;
-  min-height: auto;
-  display: block;
-}
-
-h1, h2, h3, h4 {
-  margin: 0;
-  font-family: var(--font-display);
-  color: var(--font-primary);
-}
-
+#root { width: 100%; margin: 0; border: none; text-align: left; display: block; }
+h1, h2, h3, h4 { margin: 0; font-family: var(--font-display); color: var(--font-primary); }
 p { margin: 0; }
 ul { list-style: none; padding: 0; margin: 0; }
 a { text-decoration: none; color: inherit; }
-
-button {
-  border: none;
-  background: none;
-  cursor: pointer;
-  font-family: inherit;
-}
-
-img {
-  max-width: 100%;
-  display: block;
-}
+button { border: none; background: none; cursor: pointer; font-family: inherit; }
+img { max-width: 100%; display: block; }
 
 /* ═══════════════════════════════════════════
-   Site Container — matches 1440px canvas
+   Site Container
    ═══════════════════════════════════════════ */
 
 .ink-wash-site {
-  position: relative;
   width: 100%;
   overflow: hidden;
   background: var(--paper-white);
 }
 
 /* ═══════════════════════════════════════════
-   Exported Background Image
+   Per-Section Background Pattern
 
-   The full ink wash atmosphere (mountains, mist, moon,
-   pine trees, water ripples) is a single exported PNG
-   from the "Ink Wash Background Layer" frame (rJGLg).
-   Size: 1440 × 4641px
+   Each major section is position:relative with an
+   absolutely-positioned background image behind it.
+   The background images are cropped slices of the full
+   ink wash background, so they tile seamlessly.
    ═══════════════════════════════════════════ */
 
-.ink-wash-bg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: auto;
-  pointer-events: none;
-  z-index: 0;
+.section-hero,
+.section-about,
+.section-services,
+.section-transition {
+  position: relative;
+  overflow: hidden;
 }
 
-/* Paper grain texture overlay — exported from AxDg3 (1440 × 4654) */
-.paper-grain {
+/* Background image shared pattern */
+.section-bg {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background-size: cover;
-  background-repeat: no-repeat;
+  object-fit: cover;
+  object-position: top center;
   pointer-events: none;
-  z-index: 1;
-  opacity: 0.4;
-  mix-blend-mode: multiply;
+  z-index: 0;
 }
 
-/* ═══════════════════════════════════════════
-   Content Layer — sits above backgrounds
-   ═══════════════════════════════════════════ */
-
-.content-layer {
+/* Content sits above the background */
+.section-content {
   position: relative;
-  z-index: 2;
+  z-index: 1;
 }
 
 /* ═══════════════════════════════════════════
-   Navigation Bar
-
-   From SD5nh: height 120, padding [0, 120],
-   justify space_between, align center
+   Navigation Bar — height 120, padding [0, 120]
    ═══════════════════════════════════════════ */
 
 .nav-bar {
@@ -173,11 +114,7 @@ img {
   height: 120px;
 }
 
-/* Logo from 0fp80: Cormorant Garamond 28px, letter-spacing 5 */
-.logo {
-  display: flex;
-  align-items: center;
-}
+.logo { display: flex; align-items: center; }
 
 .logo-text {
   font-family: var(--font-display);
@@ -193,14 +130,12 @@ img {
   color: var(--forest-green);
 }
 
-/* Nav divider: 1px wide, 40px tall, forest-green stroke */
 .nav-divider {
   width: 1px;
   height: 40px;
   background: var(--forest-green);
 }
 
-/* Explore button from QlDXr: padding [12, 32], border 1px #000, Inter 13px/500, letter-spacing 2 */
 .explore-btn {
   display: inline-flex;
   align-items: center;
@@ -222,23 +157,16 @@ img {
 }
 
 /* ═══════════════════════════════════════════
-   Hero Section — 0 to 950px
-
-   opVwJ: main title at y=361, Cormorant Garamond 131px,
-          letter-spacing 18, fill #1b30228c, stroke 1.5px #1B3022
-   aRfQi: divider at y=540, x=660, width 120
-   79xKw: hookline at y=561, Cormorant Garamond 22px italic,
-          letter-spacing 4, fill #555555
-   FUzcw: red seal at x=1200, y=488, 40×40
+   Hero Section
    ═══════════════════════════════════════════ */
 
-.hero-section {
-  position: relative;
+.hero-inner {
   display: flex;
   flex-direction: column;
   align-items: center;
-  height: 830px;
-  padding-top: 241px; /* 361px title y - 120px nav */
+  position: relative;
+  padding-top: 241px;
+  padding-bottom: 150px;
 }
 
 .main-title {
@@ -248,7 +176,7 @@ img {
   letter-spacing: 18px;
   color: rgba(27, 48, 34, 0.55);
   text-align: center;
-  line-height: 160px; /* matches 160px height from layout */
+  line-height: 160px;
 }
 
 .center-divider {
@@ -256,7 +184,7 @@ img {
   height: 1px;
   background: var(--forest-green);
   opacity: 0.5;
-  margin: 19px 0; /* gap between title bottom (521px) and divider (540px) */
+  margin: 19px 0;
 }
 
 .hookline {
@@ -269,27 +197,20 @@ img {
   text-align: center;
 }
 
-/* Red seal — exported from FUzcw (40×40, positioned at x=1200, y=488 in hero) */
 .red-seal {
   position: absolute;
-  right: 240px; /* 1440 - 1200 - 40 = 200, but visually 240px */
-  top: 368px; /* 488 - 120 nav offset */
+  right: 240px;
+  top: 368px;
   width: 40px;
   height: auto;
 }
 
 /* ═══════════════════════════════════════════
-   Shared Section Title Pattern
+   Shared Section Title + Divider
    ═══════════════════════════════════════════ */
 
-.section-title {
-  display: flex;
-  align-items: baseline;
-}
-
-.section-title.centered {
-  justify-content: center;
-}
+.section-title { display: flex; align-items: baseline; }
+.section-title.centered { justify-content: center; }
 
 .section-title h2 {
   font-family: var(--font-display);
@@ -305,9 +226,7 @@ img {
   color: var(--forest-green);
 }
 
-.title-dot.sage {
-  color: var(--muted-sage);
-}
+.title-dot.sage { color: var(--muted-sage); }
 
 .section-divider {
   height: 1px;
@@ -320,25 +239,10 @@ img {
 }
 
 /* ═══════════════════════════════════════════
-   About + Philosophy — 950 to 2350px
-
-   About area:
-     XtRha portrait: x=120, y=60, 400×520
-     95hs5 ink loop: x=100, y=40, 440×560
-     4Gd8t about content: x=600, y=60, width 680, gap 28
-     About title: Cormorant 42px italic/600, letter-spacing 5
-     Body text: Inter 15px/300, line-height 1.8
-
-   Philosophy area:
-     V4eN7 vertical line: x=680, y=780, 1×400
-     HWxXO content: x=740, y=750, width 560, gap 28
-     Phil title: Cormorant 36px italic/600
-     Quote: Cormorant 22px italic/500, letter-spacing 1.5
-     kzT3h sage bloom: x=560, y=900, 250×200
+   About + Philosophy Section
    ═══════════════════════════════════════════ */
 
-.about-philosophy-section {
-  position: relative;
+.section-about .section-content {
   padding: 0;
   min-height: 1400px;
 }
@@ -352,11 +256,10 @@ img {
 .portrait-container {
   position: relative;
   flex-shrink: 0;
-  width: 540px; /* 100px offset + 440px ink loop width */
+  width: 540px;
   height: 600px;
 }
 
-/* Ink loop accent — exported from 95hs5 (440×560 at x=100, y=40) */
 .ink-loop-accent {
   position: absolute;
   left: 100px;
@@ -365,7 +268,6 @@ img {
   height: 560px;
 }
 
-/* Portrait blob — exported from XtRha (400×520 at x=120, y=60) */
 .portrait-blob {
   position: absolute;
   left: 120px;
@@ -379,13 +281,10 @@ img {
   flex-direction: column;
   gap: 28px;
   width: 680px;
-  padding-top: 0;
   padding-left: 60px;
 }
 
-.about-content h2 {
-  font-size: 42px;
-}
+.about-content h2 { font-size: 42px; }
 
 .about-content p {
   font-size: 15px;
@@ -402,7 +301,6 @@ img {
   font-style: italic;
 }
 
-/* Vertical accent line: x=680, y=780, 1×400 in about section coords */
 .vertical-accent-line {
   position: absolute;
   left: 680px;
@@ -418,7 +316,6 @@ img {
   padding: 0;
 }
 
-/* Sage watercolor bloom — exported from kzT3h (250×200 at x=560, y=900) */
 .sage-bloom {
   position: absolute;
   left: 560px;
@@ -436,9 +333,7 @@ img {
   padding-top: 60px;
 }
 
-.philosophy-content h2 {
-  font-size: 36px;
-}
+.philosophy-content h2 { font-size: 36px; }
 
 .philosophy-quote {
   font-family: var(--font-display);
@@ -460,13 +355,7 @@ img {
 }
 
 /* ═══════════════════════════════════════════
-   Services Section — 2350 to 3327px
-
-   oIPsk: layout vertical, gap 60, padding [80, 120],
-          align center, width 1440
-   Cards: gap 32, each flex:1
-   Card images: height 220, fill_container width
-   Card content: padding [28, 24], gap 16
+   Services Section
    ═══════════════════════════════════════════ */
 
 .services-section {
@@ -485,9 +374,7 @@ img {
   width: 100%;
 }
 
-.services-header h2 {
-  font-size: 42px;
-}
+.services-header h2 { font-size: 42px; }
 
 .services-subtitle {
   font-size: 16px;
@@ -503,7 +390,6 @@ img {
   width: 100%;
 }
 
-/* Card stroke from .pen: align inside, fill #1B302210 or #1B302218, thickness 0.5 */
 .service-card {
   flex: 1;
   display: flex;
@@ -530,7 +416,6 @@ img {
   object-fit: cover;
 }
 
-/* Card content: padding [28, 24], gap 16. flex:1 pushes button to bottom. */
 .card-content {
   display: flex;
   flex-direction: column;
@@ -539,12 +424,8 @@ img {
   flex: 1;
 }
 
-/* Push CTA button to the bottom of the card */
-.card-content .cta-btn {
-  margin-top: auto;
-}
+.card-content .cta-btn { margin-top: auto; }
 
-/* Tier label: Inter 11px/500, letter-spacing 4, fill #A3B18A */
 .tier-label {
   font-family: var(--font-body);
   font-size: 11px;
@@ -553,11 +434,7 @@ img {
   color: var(--muted-sage);
 }
 
-/* Card title: Cormorant 30px italic/700, letter-spacing 2 */
-.card-title {
-  display: flex;
-  align-items: baseline;
-}
+.card-title { display: flex; align-items: baseline; }
 
 .card-title h3 {
   font-family: var(--font-display);
@@ -575,7 +452,6 @@ img {
   opacity: 0.5;
 }
 
-/* Tagline: Cormorant 16px italic, letter-spacing 1, fill #A3B18A */
 .tagline {
   font-family: var(--font-display);
   font-size: 16px;
@@ -585,7 +461,6 @@ img {
   color: var(--muted-sage);
 }
 
-/* Features: Inter 13px/300, line-height 1.5, gap 10 */
 .features {
   display: flex;
   flex-direction: column;
@@ -599,7 +474,6 @@ img {
   color: var(--font-secondary);
 }
 
-/* Dash: Inter 12px, fill #A3B18A */
 .features .dash {
   color: var(--muted-sage);
   font-size: 12px;
@@ -608,11 +482,6 @@ img {
 
 /* ═══════════════════════════════════════════
    Buttons
-
-   Primary (gGFEa): fill #1B3022, padding [14, 40],
-     Inter 13px/500, letter-spacing 2, fill #FAFAFA
-   Ghost light (aoWsE): border 1px #FAFAFA inside, padding [14, 40]
-   Ghost sage (1CjYw): border 1px #A3B18A inside, padding [14, 40]
    ═══════════════════════════════════════════ */
 
 .cta-btn {
@@ -632,9 +501,7 @@ img {
   color: var(--font-white);
 }
 
-.cta-btn.primary:hover {
-  background: #264a35;
-}
+.cta-btn.primary:hover { background: #264a35; }
 
 .cta-btn.ghost-light {
   background: transparent;
@@ -642,9 +509,7 @@ img {
   color: var(--font-white);
 }
 
-.cta-btn.ghost-light:hover {
-  background: rgba(250, 250, 250, 0.1);
-}
+.cta-btn.ghost-light:hover { background: rgba(250, 250, 250, 0.1); }
 
 .cta-btn.ghost-sage {
   background: transparent;
@@ -652,34 +517,29 @@ img {
   color: var(--muted-sage);
 }
 
-.cta-btn.ghost-sage:hover {
-  background: rgba(163, 177, 138, 0.1);
-}
+.cta-btn.ghost-sage:hover { background: rgba(163, 177, 138, 0.1); }
 
 /* ═══════════════════════════════════════════
-   Transition Section
-
-   EV1En: 1440×900 gradient from paper-white to forest-green.
-   Exported as a clean image — no text baked in.
-   Quote (mlxYR): x=380, y=750, Cormorant 16px italic,
-     letter-spacing 4, fill #FAFAFA30
+   Transition Section — gradient image, no gap to footer
    ═══════════════════════════════════════════ */
 
-.transition-section {
-  position: relative;
-  overflow: hidden;
+.section-transition {
+  display: block;
+  line-height: 0; /* kills whitespace gap below img */
 }
 
-.transition-gradient-bg {
+.section-transition .section-bg {
+  position: relative;
   display: block;
   width: 100%;
   height: auto;
+  object-fit: contain;
 }
 
 .transition-quote {
   position: absolute;
-  left: 26.4%; /* 380/1440 */
-  bottom: 16.7%; /* 150/900 from bottom */
+  left: 26.4%;
+  bottom: 16.7%;
   font-family: var(--font-display);
   font-size: 16px;
   font-style: italic;
@@ -690,18 +550,7 @@ img {
 }
 
 /* ═══════════════════════════════════════════
-   Footer — plain background, HTML-only content
-
-   jk7EB: fill #1B3022, 1440×636
-   WpiBP: layout vertical, align center, gap 40, width 1200
-   Contact title: Cormorant 48px italic/600, fill #FAFAFA
-   Contact body: Inter 18px/300, line-height 1.8, fill #FAFAFA,
-     text-align center, width 600
-   Contact info: Inter 13px/300, letter-spacing 2, fill #A3B18A, gap 40
-   Footer line: width 1000, stroke #A3B18A 0.5px
-   Copyright: Inter 11px/300, letter-spacing 3, fill #A3B18A
-   Calligraphy (mRC6m): x=1300, y=50 in footer, Cormorant 24px/300,
-     fill #FAFAFA08
+   Footer — seamless continuation from transition
    ═══════════════════════════════════════════ */
 
 .footer {
@@ -709,6 +558,8 @@ img {
   background: var(--forest-green);
   padding: 50px var(--margin) 40px;
   overflow: hidden;
+  display: flex;
+  justify-content: center;
 }
 
 .footer-content {
@@ -717,7 +568,7 @@ img {
   align-items: center;
   gap: 28px;
   width: 1200px;
-  max-width: calc(100% - 48px);
+  max-width: 100%;
 }
 
 .contact-title {
@@ -765,9 +616,7 @@ img {
   color: var(--muted-sage);
 }
 
-.contact-info .separator {
-  letter-spacing: 0;
-}
+.contact-info .separator { letter-spacing: 0; }
 
 .footer-line {
   width: 1000px;
@@ -784,62 +633,32 @@ img {
   color: var(--muted-sage);
 }
 
-/* Calligraphy accent: x=1300, y=50 in footer bg, Cormorant 24px, fill #FAFAFA08 */
 .calligraphy-accent {
   position: absolute;
-  top: 62%; /* approx (900+50)/1536 */
-  right: 9.7%; /* (1440-1300)/1440 */
+  top: 50px;
+  right: 140px;
   font-family: var(--font-display);
   font-size: 24px;
   font-weight: 300;
   color: rgba(250, 250, 250, 0.03);
   filter: blur(1px);
-  z-index: 1;
 }
 
 /* ═══════════════════════════════════════════
-   Responsive Adjustments
+   Responsive
    ═══════════════════════════════════════════ */
 
 @media (max-width: 1200px) {
-  :root {
-    --margin: 60px;
-  }
+  :root { --margin: 60px; }
 
-  .main-title {
-    font-size: 80px;
-    letter-spacing: 10px;
-  }
+  .main-title { font-size: 80px; letter-spacing: 10px; }
 
-  .about-area {
-    padding-left: 0;
-  }
+  .portrait-container { width: 400px; }
+  .ink-loop-accent { left: 40px; width: 360px; height: auto; }
+  .portrait-blob { left: 60px; width: 320px; height: auto; }
 
-  .portrait-container {
-    width: 400px;
-  }
-
-  .ink-loop-accent {
-    left: 40px;
-    width: 360px;
-    height: auto;
-  }
-
-  .portrait-blob {
-    left: 60px;
-    width: 320px;
-    height: auto;
-  }
-
-  .about-content {
-    width: auto;
-    flex: 1;
-    padding-left: 30px;
-  }
-
-  .vertical-accent-line {
-    display: none;
-  }
+  .about-content { width: auto; flex: 1; padding-left: 30px; }
+  .vertical-accent-line { display: none; }
 
   .philosophy-content {
     margin-left: var(--margin);
@@ -853,31 +672,17 @@ img {
     max-width: 500px;
     margin: 0 auto;
   }
-
 }
 
 @media (max-width: 768px) {
-  :root {
-    --margin: 24px;
-  }
+  :root { --margin: 24px; }
 
-  .nav-bar {
-    height: 80px;
-  }
+  .nav-bar { height: 80px; }
+  .logo-text { font-size: 18px; letter-spacing: 3px; }
+  .nav-divider { display: none; }
 
-  .logo-text {
-    font-size: 18px;
-    letter-spacing: 3px;
-  }
-
-  .nav-divider {
-    display: none;
-  }
-
-  .hero-section {
+  .hero-inner {
     padding-top: 120px;
-    height: auto;
-    min-height: 400px;
     padding-bottom: 60px;
   }
 
@@ -887,21 +692,10 @@ img {
     line-height: 1.2;
   }
 
-  .hookline {
-    font-size: 15px;
-    letter-spacing: 2px;
-    padding: 0 20px;
-  }
+  .hookline { font-size: 15px; letter-spacing: 2px; padding: 0 20px; }
+  .red-seal { right: 20px; top: 80px; width: 28px; }
 
-  .red-seal {
-    right: 20px;
-    top: 80px;
-    width: 28px;
-  }
-
-  .about-philosophy-section {
-    min-height: auto;
-  }
+  .section-about .section-content { min-height: auto; }
 
   .about-area {
     flex-direction: column;
@@ -915,84 +709,28 @@ img {
     justify-content: center;
   }
 
-  .ink-loop-accent {
-    left: 50%;
-    transform: translateX(-55%);
-    width: 300px;
-    height: auto;
-    top: 0;
-  }
+  .ink-loop-accent { left: 50%; transform: translateX(-55%); width: 300px; height: auto; top: 0; }
+  .portrait-blob { left: 50%; transform: translateX(-50%); width: 260px; height: auto; top: 20px; }
 
-  .portrait-blob {
-    left: 50%;
-    transform: translateX(-50%);
-    width: 260px;
-    height: auto;
-    top: 20px;
-  }
-
-  .about-content {
-    width: 100%;
-    padding-left: 0;
-    padding: 0 var(--margin);
-  }
-
+  .about-content { width: 100%; padding: 0 var(--margin); }
   .about-content h2 { font-size: 32px; }
+  .indent-1, .indent-2 { padding-left: 0; }
 
-  .indent-1,
-  .indent-2 {
-    padding-left: 0;
-  }
-
-  .philosophy-area {
-    padding: 0 var(--margin);
-  }
-
-  .sage-bloom {
-    display: none;
-  }
-
-  .philosophy-content {
-    margin-left: 0;
-    padding-top: 60px;
-    width: 100%;
-  }
-
+  .philosophy-area { padding: 0 var(--margin); }
+  .sage-bloom { display: none; }
+  .philosophy-content { margin-left: 0; padding-top: 60px; width: 100%; }
   .philosophy-content h2 { font-size: 28px; }
 
-  .services-section {
-    padding: 60px var(--margin);
-    gap: 40px;
-  }
-
+  .services-section { padding: 60px var(--margin); gap: 40px; }
   .services-header h2 { font-size: 32px; }
 
-  .footer {
-    padding: 60px var(--margin);
-  }
-
+  .footer { padding: 60px var(--margin); }
   .contact-title { font-size: 36px; }
 
-  .button-row {
-    flex-direction: column;
-    gap: 16px;
-    width: 100%;
-  }
+  .button-row { flex-direction: column; gap: 16px; width: 100%; }
+  .cta-btn { width: 100%; }
 
-  .cta-btn {
-    width: 100%;
-  }
-
-  .contact-info {
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .contact-info .separator {
-    display: none;
-  }
-
-  .footer-line {
-    width: 100%;
-  }
+  .contact-info { flex-direction: column; gap: 8px; }
+  .contact-info .separator { display: none; }
+  .footer-line { width: 100%; }
 }
