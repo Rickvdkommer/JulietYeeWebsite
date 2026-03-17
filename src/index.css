@@ -1,20 +1,42 @@
-/* ═══════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════
    Juliet Emma — Ink Wash Redesign
-   Design tokens from .pen variables
-   ═══════════════════════════════════════════ */
+
+   Design tokens pulled directly from .pen file get_variables():
+     paper-white: #FAFAFA
+     forest-green: #1B3022
+     muted-sage: #A3B18A
+     light-sage: #A3B18A33
+     ink-black: #000000
+     font-primary: #000000
+     font-secondary: #555555
+     font-white: #FAFAFA
+     divider-green: #1B302280
+     spacing-sm/md/lg/xl/xxl: 8/16/32/64/120
+     margin: 120
+     gutter: 32
+
+   Layout from snapshot_layout():
+     Full canvas: 1440 × 4654
+     Hero: 0–950px
+     About+Philosophy: 950–2350px
+     Services: 2350–3327px
+     Transition+Footer: 3120–4656px
+   ═══════════════════════════════════════════════════════════════ */
 
 :root {
-  --paper-white: #F4F1EA;
-  --paper-light: #FAFAFA;
-  --forest-green: #1B3022;
-  --muted-sage: #A3B18A;
-  --light-sage: rgba(163, 177, 138, 0.2);
-  --ink-black: #000000;
-  --font-primary: #000000;
-  --font-secondary: #555555;
-  --font-white: #FAFAFA;
-  --divider-green: rgba(27, 48, 34, 0.5);
+  /* Colors — exact from .pen variables */
+  --paper-white: #F4F1EA;       /* frame fill on 8uHqf */
+  --paper-light: #FAFAFA;       /* $paper-white variable */
+  --forest-green: #1B3022;      /* $forest-green */
+  --muted-sage: #A3B18A;        /* $muted-sage */
+  --light-sage: #A3B18A33;      /* $light-sage */
+  --ink-black: #000000;         /* $ink-black */
+  --font-primary: #000000;      /* $font-primary */
+  --font-secondary: #555555;    /* $font-secondary */
+  --font-white: #FAFAFA;        /* $font-white */
+  --divider-green: #1B302280;   /* $divider-green */
 
+  /* Spacing — exact from .pen variables */
   --spacing-sm: 8px;
   --spacing-md: 16px;
   --spacing-lg: 32px;
@@ -23,6 +45,7 @@
   --margin: 120px;
   --gutter: 32px;
 
+  /* Typography — exact from .pen node properties */
   --font-display: 'Cormorant Garamond', Georgia, serif;
   --font-body: 'Inter', system-ui, sans-serif;
   --font-seal: 'Noto Serif SC', serif;
@@ -49,26 +72,25 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+#root {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  border: none;
+  text-align: left;
+  min-height: auto;
+  display: block;
+}
+
 h1, h2, h3, h4 {
   margin: 0;
   font-family: var(--font-display);
   color: var(--font-primary);
 }
 
-p {
-  margin: 0;
-}
-
-ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
+p { margin: 0; }
+ul { list-style: none; padding: 0; margin: 0; }
+a { text-decoration: none; color: inherit; }
 
 button {
   border: none;
@@ -83,7 +105,7 @@ img {
 }
 
 /* ═══════════════════════════════════════════
-   Site Container
+   Site Container — matches 1440px canvas
    ═══════════════════════════════════════════ */
 
 .ink-wash-site {
@@ -95,197 +117,54 @@ img {
   background: var(--paper-white);
 }
 
-#root {
-  width: 100%;
-  max-width: 100%;
-  margin: 0;
-  border: none;
-  text-align: left;
-  min-height: auto;
-  display: block;
-}
-
 /* ═══════════════════════════════════════════
-   Background Layer — Ink Wash Atmosphere
+   Exported Background Image
+
+   The full ink wash atmosphere (mountains, mist, moon,
+   pine trees, water ripples) is a single exported PNG
+   from the "Ink Wash Background Layer" frame (rJGLg).
+   Size: 1440 × 4641px
    ═══════════════════════════════════════════ */
 
-.background-layer {
+.ink-wash-bg {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
-  height: 100%;
+  height: auto;
   pointer-events: none;
   z-index: 0;
 }
 
-.sky-wash {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 600px;
-  background: linear-gradient(to top, transparent, rgba(26, 26, 26, 0.02) 60%, rgba(26, 26, 26, 0.05));
-}
-
-.moon-glow {
-  position: absolute;
-  top: 80px;
-  right: 200px;
-  width: 160px;
-  height: 160px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(250, 250, 250, 0.12), rgba(244, 241, 234, 0.06) 50%, transparent);
-  filter: blur(12px);
-}
-
-.moon-core {
-  position: absolute;
-  top: 110px;
-  right: 220px;
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(250, 250, 250, 0.18), rgba(232, 228, 220, 0.08) 60%, transparent);
-  filter: blur(8px);
-}
-
-.mist-band {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  filter: blur(30px);
-}
-
-.mist-1 {
-  top: 700px;
-  width: 1200px;
-  height: 120px;
-  background: radial-gradient(ellipse, rgba(250, 250, 250, 0.15), transparent);
-}
-
-.mist-2 {
-  top: 900px;
-  width: 1600px;
-  height: 140px;
-  background: radial-gradient(ellipse, rgba(250, 250, 250, 0.15), transparent);
-}
-
-.mountain {
-  position: absolute;
-  left: 0;
-  width: 100%;
-  clip-path: polygon(0% 100%, 5% 65%, 15% 40%, 25% 55%, 35% 30%, 45% 50%, 55% 20%, 65% 45%, 75% 25%, 85% 50%, 95% 35%, 100% 60%, 100% 100%);
-}
-
-.mountain-far {
-  top: 580px;
-  height: 350px;
-  background: linear-gradient(to top, transparent, rgba(27, 48, 34, 0.12));
-  filter: blur(18px);
-}
-
-.mountain-mid {
-  top: 720px;
-  height: 400px;
-  background: linear-gradient(to top, transparent, rgba(27, 48, 34, 0.18));
-  filter: blur(12px);
-  clip-path: polygon(0% 100%, 8% 50%, 18% 35%, 28% 55%, 38% 25%, 48% 45%, 58% 15%, 68% 40%, 78% 20%, 88% 45%, 100% 30%, 100% 100%);
-}
-
-.mountain-front {
-  top: 900px;
-  height: 450px;
-  background: linear-gradient(to top, transparent, rgba(27, 48, 34, 0.25));
-  filter: blur(8px);
-  clip-path: polygon(0% 100%, 10% 45%, 20% 30%, 30% 50%, 40% 20%, 50% 40%, 60% 10%, 70% 35%, 80% 15%, 90% 40%, 100% 25%, 100% 100%);
-}
-
-.mountain-range-back {
-  position: absolute;
-  top: 1500px;
-  left: 0;
-  width: 100%;
-  height: 400px;
-  background: linear-gradient(to top, transparent, rgba(27, 48, 34, 0.08));
-  filter: blur(6px);
-  clip-path: polygon(0% 100%, 10% 60%, 25% 35%, 40% 55%, 55% 25%, 70% 50%, 85% 30%, 100% 55%, 100% 100%);
-}
-
-.mountain-range-mid {
-  position: absolute;
-  top: 1650px;
-  left: 0;
-  width: 100%;
-  height: 500px;
-  background: linear-gradient(to top, transparent, rgba(27, 48, 34, 0.12));
-  filter: blur(4px);
-  clip-path: polygon(0% 100%, 8% 55%, 20% 30%, 35% 50%, 50% 20%, 65% 45%, 80% 25%, 95% 50%, 100% 35%, 100% 100%);
-}
-
-.mountain-range-front {
-  position: absolute;
-  top: 1850px;
-  left: 0;
-  width: 100%;
-  height: 550px;
-  background: linear-gradient(to top, transparent, rgba(27, 48, 34, 0.18));
-  filter: blur(2px);
-  clip-path: polygon(0% 100%, 12% 50%, 25% 28%, 38% 48%, 52% 18%, 65% 42%, 78% 22%, 92% 48%, 100% 30%, 100% 100%);
-}
-
-.mist-band-inline {
-  position: absolute;
-  top: 1750px;
-  left: 0;
-  width: 100%;
-  height: 180px;
-  background: linear-gradient(to top, transparent 0%, rgba(250, 250, 250, 0.12) 40%, rgba(250, 250, 250, 0.12) 60%, transparent 100%);
-  filter: blur(20px);
-}
-
-.ink-transition {
-  position: absolute;
-  top: 2100px;
-  left: 0;
-  width: 100%;
-  height: 300px;
-  background: radial-gradient(ellipse at center, rgba(27, 48, 34, 0.06) 40%, transparent);
-  filter: blur(40px);
-}
-
-.water-wash-base {
-  position: absolute;
-  top: 2700px;
-  left: 0;
-  width: 100%;
-  height: 600px;
-  background: linear-gradient(to top, rgba(26, 26, 26, 0.1), transparent 30%, rgba(26, 26, 26, 0.06) 60%, transparent 80%, rgba(26, 26, 26, 0.1));
-  filter: blur(18px);
-}
-
+/* Paper grain texture overlay — exported from AxDg3 (1440 × 4654) */
 .paper-grain {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-  opacity: 0.5;
+  background-size: cover;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.4;
+  mix-blend-mode: multiply;
 }
 
 /* ═══════════════════════════════════════════
-   Content Layer
+   Content Layer — sits above backgrounds
    ═══════════════════════════════════════════ */
 
 .content-layer {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 
 /* ═══════════════════════════════════════════
-   Navigation
+   Navigation Bar
+
+   From SD5nh: height 120, padding [0, 120],
+   justify space_between, align center
    ═══════════════════════════════════════════ */
 
 .nav-bar {
@@ -296,6 +175,7 @@ img {
   height: 120px;
 }
 
+/* Logo from 0fp80: Cormorant Garamond 28px, letter-spacing 5 */
 .logo {
   display: flex;
   align-items: center;
@@ -315,14 +195,14 @@ img {
   color: var(--forest-green);
 }
 
+/* Nav divider: 1px wide, 40px tall, forest-green stroke */
 .nav-divider {
-  flex: 1;
+  width: 1px;
   height: 40px;
-  border-right: 1px solid var(--forest-green);
-  margin: 0 40px;
-  max-width: 1px;
+  background: var(--forest-green);
 }
 
+/* Explore button from QlDXr: padding [12, 32], border 1px #000, Inter 13px/500, letter-spacing 2 */
 .explore-btn {
   display: inline-flex;
   align-items: center;
@@ -344,7 +224,14 @@ img {
 }
 
 /* ═══════════════════════════════════════════
-   Hero Section
+   Hero Section — 0 to 950px
+
+   opVwJ: main title at y=361, Cormorant Garamond 131px,
+          letter-spacing 18, fill #1b30228c, stroke 1.5px #1B3022
+   aRfQi: divider at y=540, x=660, width 120
+   79xKw: hookline at y=561, Cormorant Garamond 22px italic,
+          letter-spacing 4, fill #555555
+   FUzcw: red seal at x=1200, y=488, 40×40
    ═══════════════════════════════════════════ */
 
 .hero-section {
@@ -352,9 +239,8 @@ img {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: 200px;
-  padding-bottom: 150px;
-  min-height: 830px;
+  height: 830px;
+  padding-top: 241px; /* 361px title y - 120px nav */
 }
 
 .main-title {
@@ -365,8 +251,7 @@ img {
   color: rgba(27, 48, 34, 0.55);
   text-align: center;
   -webkit-text-stroke: 1.5px var(--forest-green);
-  text-stroke: 1.5px var(--forest-green);
-  line-height: 1;
+  line-height: 160px; /* matches 160px height from layout */
 }
 
 .center-divider {
@@ -374,7 +259,7 @@ img {
   height: 1px;
   background: var(--forest-green);
   opacity: 0.5;
-  margin: 20px 0;
+  margin: 19px 0; /* gap between title bottom (521px) and divider (540px) */
 }
 
 .hookline {
@@ -387,27 +272,17 @@ img {
   text-align: center;
 }
 
+/* Red seal — exported from FUzcw (40×40, positioned at x=1200, y=488 in hero) */
 .red-seal {
   position: absolute;
-  right: 240px;
-  top: 370px;
+  right: 240px; /* 1440 - 1200 - 40 = 200, but visually 240px */
+  top: 368px; /* 488 - 120 nav offset */
   width: 40px;
-  height: 40px;
-  background: #CC3333;
-  border-radius: 4px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-seal);
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--font-white);
-  opacity: 0.7;
-  filter: blur(0.5px);
+  height: auto;
 }
 
 /* ═══════════════════════════════════════════
-   Section Title Pattern
+   Shared Section Title Pattern
    ═══════════════════════════════════════════ */
 
 .section-title {
@@ -415,15 +290,15 @@ img {
   align-items: baseline;
 }
 
+.section-title.centered {
+  justify-content: center;
+}
+
 .section-title h2 {
   font-family: var(--font-display);
   font-style: italic;
   font-weight: 600;
   letter-spacing: 5px;
-}
-
-.section-title.centered {
-  justify-content: center;
 }
 
 .title-dot {
@@ -438,58 +313,77 @@ img {
 }
 
 .section-divider {
-  width: 60px;
   height: 1px;
   background: var(--forest-green);
 }
 
-.section-divider.short {
-  width: 50px;
-}
-
 .section-divider.centered {
+  width: 60px;
   margin: 0 auto;
 }
 
 /* ═══════════════════════════════════════════
-   About + Philosophy Section
+   About + Philosophy — 950 to 2350px
+
+   About area:
+     XtRha portrait: x=120, y=60, 400×520
+     95hs5 ink loop: x=100, y=40, 440×560
+     4Gd8t about content: x=600, y=60, width 680, gap 28
+     About title: Cormorant 42px italic/600, letter-spacing 5
+     Body text: Inter 15px/300, line-height 1.8
+
+   Philosophy area:
+     V4eN7 vertical line: x=680, y=780, 1×400
+     HWxXO content: x=740, y=750, width 560, gap 28
+     Phil title: Cormorant 36px italic/600
+     Quote: Cormorant 22px italic/500, letter-spacing 1.5
+     kzT3h sage bloom: x=560, y=900, 250×200
    ═══════════════════════════════════════════ */
 
 .about-philosophy-section {
-  padding: 0 var(--margin);
   position: relative;
+  padding: 0;
+  min-height: 1400px;
 }
 
 .about-area {
   display: flex;
-  gap: 80px;
-  padding-bottom: 100px;
+  padding: 60px 0 0 0;
+  position: relative;
 }
 
 .portrait-container {
   position: relative;
   flex-shrink: 0;
+  width: 540px; /* 100px offset + 440px ink loop width */
+  height: 600px;
 }
 
+/* Ink loop accent — exported from 95hs5 (440×560 at x=100, y=40) */
+.ink-loop-accent {
+  position: absolute;
+  left: 100px;
+  top: 40px;
+  width: 440px;
+  height: 560px;
+}
+
+/* Portrait blob — exported from XtRha (400×520 at x=120, y=60) */
 .portrait-blob {
+  position: absolute;
+  left: 120px;
+  top: 60px;
   width: 400px;
   height: 520px;
-  border-radius: 50% 50% 45% 55% / 55% 45% 55% 45%;
-  overflow: hidden;
-}
-
-.portrait-blob img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 
 .about-content {
   display: flex;
   flex-direction: column;
   gap: 28px;
-  max-width: 680px;
-  padding-top: 60px;
+  width: 680px;
+  padding-top: 0;
+  padding-left: 60px;
 }
 
 .about-content h2 {
@@ -503,23 +397,19 @@ img {
   color: var(--font-secondary);
 }
 
-.indent-1 {
-  padding-left: 40px;
-}
-
-.indent-2 {
-  padding-left: 60px;
-}
+.indent-1 { padding-left: 40px; }
+.indent-2 { padding-left: 60px; }
 
 .sage-text {
   color: var(--muted-sage) !important;
   font-style: italic;
 }
 
+/* Vertical accent line: x=680, y=780, 1×400 in about section coords */
 .vertical-accent-line {
   position: absolute;
-  left: 50%;
-  bottom: 520px;
+  left: 680px;
+  top: 780px;
   width: 1px;
   height: 400px;
   background: var(--forest-green);
@@ -527,18 +417,26 @@ img {
 }
 
 .philosophy-area {
-  display: flex;
-  justify-content: flex-end;
-  padding-top: 50px;
-  padding-bottom: 100px;
   position: relative;
+  padding: 0;
+}
+
+/* Sage watercolor bloom — exported from kzT3h (250×200 at x=560, y=900) */
+.sage-bloom {
+  position: absolute;
+  left: 560px;
+  top: 900px;
+  width: 250px;
+  height: 200px;
 }
 
 .philosophy-content {
   display: flex;
   flex-direction: column;
   gap: 28px;
-  max-width: 560px;
+  width: 560px;
+  margin-left: 740px;
+  padding-top: 750px;
 }
 
 .philosophy-content h2 {
@@ -565,7 +463,13 @@ img {
 }
 
 /* ═══════════════════════════════════════════
-   Services Section
+   Services Section — 2350 to 3327px
+
+   oIPsk: layout vertical, gap 60, padding [80, 120],
+          align center, width 1440
+   Cards: gap 32, each flex:1
+   Card images: height 220, fill_container width
+   Card content: padding [28, 24], gap 16
    ═══════════════════════════════════════════ */
 
 .services-section {
@@ -602,11 +506,12 @@ img {
   width: 100%;
 }
 
+/* Card stroke from .pen: align inside, fill #1B302210 or #1B302218, thickness 0.5 */
 .service-card {
   flex: 1;
   display: flex;
   flex-direction: column;
-  border: 0.5px solid rgba(27, 48, 34, 0.07);
+  border: 0.5px solid rgba(27, 48, 34, 0.06);
   background: rgba(255, 255, 255, 0.3);
   transition: transform 0.3s, box-shadow 0.3s;
 }
@@ -628,6 +533,7 @@ img {
   object-fit: cover;
 }
 
+/* Card content: padding [28, 24], gap 16 */
 .card-content {
   display: flex;
   flex-direction: column;
@@ -635,6 +541,7 @@ img {
   padding: 28px 24px;
 }
 
+/* Tier label: Inter 11px/500, letter-spacing 4, fill #A3B18A */
 .tier-label {
   font-family: var(--font-body);
   font-size: 11px;
@@ -643,6 +550,7 @@ img {
   color: var(--muted-sage);
 }
 
+/* Card title: Cormorant 30px italic/700, letter-spacing 2 */
 .card-title {
   display: flex;
   align-items: baseline;
@@ -664,6 +572,7 @@ img {
   opacity: 0.5;
 }
 
+/* Tagline: Cormorant 16px italic, letter-spacing 1, fill #A3B18A */
 .tagline {
   font-family: var(--font-display);
   font-size: 16px;
@@ -673,6 +582,7 @@ img {
   color: var(--muted-sage);
 }
 
+/* Features: Inter 13px/300, line-height 1.5, gap 10 */
 .features {
   display: flex;
   flex-direction: column;
@@ -686,6 +596,7 @@ img {
   color: var(--font-secondary);
 }
 
+/* Dash: Inter 12px, fill #A3B18A */
 .features .dash {
   color: var(--muted-sage);
   font-size: 12px;
@@ -694,6 +605,11 @@ img {
 
 /* ═══════════════════════════════════════════
    Buttons
+
+   Primary (gGFEa): fill #1B3022, padding [14, 40],
+     Inter 13px/500, letter-spacing 2, fill #FAFAFA
+   Ghost light (aoWsE): border 1px #FAFAFA inside, padding [14, 40]
+   Ghost sage (1CjYw): border 1px #A3B18A inside, padding [14, 40]
    ═══════════════════════════════════════════ */
 
 .cta-btn {
@@ -738,110 +654,90 @@ img {
 }
 
 /* ═══════════════════════════════════════════
-   Transition Section
+   Transition + Footer — 3120 to 4656px
+
+   The entire visual (gradient, birds, ink drips, blooms,
+   dark footer bg with decorative branches & ripples) is
+   exported as one image from lkRfr (1440×1536).
+
+   Footer content (WpiBP) is overlaid on top:
+     x=120, y=-40 relative to jk7EB which starts at y=900
+     So footer content starts at y=860 within lkRfr
+     Layout: vertical, align center, gap 40, width 1200
+
+   Contact title: Cormorant 48px italic/600, fill #FAFAFA
+   Contact body: Inter 18px/300, line-height 1.8, fill #FAFAFA,
+     text-align center, width 600
+   Contact info: Inter 13px/300, letter-spacing 2, fill #A3B18A, gap 40
+   Footer line: width 1000, stroke #A3B18A 0.5px
+   Copyright: Inter 11px/300, letter-spacing 3, fill #A3B18A
+   Transition quote (mlxYR): x=380, y=750, Cormorant 16px italic,
+     letter-spacing 4, fill #FAFAFA30
+   Calligraphy (mRC6m): x=1300, y=50 in footer, Cormorant 24px/300,
+     fill #FAFAFA08
    ═══════════════════════════════════════════ */
 
-.transition-section {
+.transition-footer-section {
   position: relative;
-  height: 900px;
+  /* Aspect ratio matches 1440×1536 exported image */
+  aspect-ratio: 1440 / 1536;
+  width: 100%;
   overflow: hidden;
 }
 
-.gradient-transition {
+.transition-footer-bg {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgba(249, 248, 245, 0.03) 10%,
-    rgba(27, 48, 34, 0.13) 30%,
-    rgba(27, 48, 34, 0.38) 50%,
-    rgba(27, 48, 34, 0.73) 70%,
-    var(--forest-green) 90%
-  );
+  object-fit: cover;
+  z-index: 0;
 }
 
+/* "Follow the thread." — positioned at x=380, y=750 within 1536px section */
 .transition-quote {
   position: absolute;
-  bottom: 150px;
-  left: 26%;
+  left: 26.4%; /* 380/1440 */
+  top: 48.8%; /* 750/1536 */
   font-family: var(--font-display);
   font-size: 16px;
   font-style: italic;
   font-weight: 400;
   letter-spacing: 4px;
   color: rgba(250, 250, 250, 0.19);
+  z-index: 1;
 }
 
-/* ═══════════════════════════════════════════
-   Footer
-   ═══════════════════════════════════════════ */
-
-.footer {
-  position: relative;
-  background: var(--forest-green);
-  padding: 80px var(--margin) 60px;
-  overflow: hidden;
-}
-
-.footer-blooms {
+/* Footer overlay — starts at ~860/1536 = 56% from top */
+.footer-overlay {
   position: absolute;
-  top: 0;
+  bottom: 0;
   left: 0;
   width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.footer-bloom {
-  position: absolute;
-  border-radius: 50%;
-}
-
-.bloom-1 {
-  top: 60px;
-  left: 30px;
-  width: 350px;
-  height: 350px;
-  background: radial-gradient(circle, rgba(45, 90, 61, 0.35), transparent);
-  filter: blur(120px);
-  opacity: 0.4;
-}
-
-.bloom-2 {
-  top: 200px;
-  right: 200px;
-  width: 250px;
-  height: 250px;
-  background: radial-gradient(circle, rgba(163, 177, 138, 0.4), transparent);
-  filter: blur(100px);
-  opacity: 0.3;
-}
-
-.bloom-3 {
-  top: 30px;
-  right: 100px;
-  width: 300px;
-  height: 300px;
-  background: radial-gradient(circle, rgba(27, 48, 34, 0.4), transparent);
-  filter: blur(100px);
-  opacity: 0.25;
+  /* Footer content area is ~636px of 1536px total */
+  height: 41.4%; /* 636/1536 */
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 2%;
 }
 
 .footer-content {
-  position: relative;
-  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 40px;
+  width: 1200px;
+  max-width: calc(100% - 48px);
 }
 
 .contact-title {
   font-size: 48px;
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: 2px;
   color: var(--font-white);
 }
 
@@ -901,19 +797,21 @@ img {
   color: var(--muted-sage);
 }
 
+/* Calligraphy accent: x=1300, y=50 in footer bg, Cormorant 24px, fill #FAFAFA08 */
 .calligraphy-accent {
   position: absolute;
-  top: 50px;
-  right: 140px;
+  top: 62%; /* approx (900+50)/1536 */
+  right: 9.7%; /* (1440-1300)/1440 */
   font-family: var(--font-display);
   font-size: 24px;
   font-weight: 300;
   color: rgba(250, 250, 250, 0.03);
   filter: blur(1px);
+  z-index: 1;
 }
 
 /* ═══════════════════════════════════════════
-   Responsive
+   Responsive Adjustments
    ═══════════════════════════════════════════ */
 
 @media (max-width: 1200px) {
@@ -926,10 +824,68 @@ img {
     letter-spacing: 10px;
   }
 
+  .about-area {
+    padding-left: 0;
+  }
+
+  .portrait-container {
+    width: 400px;
+  }
+
+  .ink-loop-accent {
+    left: 40px;
+    width: 360px;
+    height: auto;
+  }
+
+  .portrait-blob {
+    left: 60px;
+    width: 320px;
+    height: auto;
+  }
+
+  .about-content {
+    width: auto;
+    flex: 1;
+    padding-left: 30px;
+  }
+
+  .vertical-accent-line {
+    display: none;
+  }
+
+  .philosophy-content {
+    margin-left: var(--margin);
+    padding-top: 80px;
+    width: auto;
+    max-width: 560px;
+  }
+
   .cards-container {
     flex-direction: column;
     max-width: 500px;
     margin: 0 auto;
+  }
+
+  .transition-footer-section {
+    aspect-ratio: auto;
+    height: auto;
+  }
+
+  .transition-footer-bg {
+    position: relative;
+    height: auto;
+  }
+
+  .transition-quote {
+    position: absolute;
+  }
+
+  .footer-overlay {
+    position: relative;
+    height: auto;
+    padding: 60px var(--margin);
+    background: var(--forest-green);
   }
 }
 
@@ -952,82 +908,136 @@ img {
   }
 
   .hero-section {
-    padding-top: 100px;
-    padding-bottom: 80px;
-    min-height: auto;
+    padding-top: 120px;
+    height: auto;
+    min-height: 400px;
+    padding-bottom: 60px;
   }
 
   .main-title {
-    font-size: 48px;
+    font-size: 40px;
     letter-spacing: 6px;
     -webkit-text-stroke: 1px var(--forest-green);
+    line-height: 1.2;
   }
 
   .hookline {
-    font-size: 16px;
+    font-size: 15px;
     letter-spacing: 2px;
     padding: 0 20px;
   }
 
   .red-seal {
     right: 20px;
-    top: 100px;
-    width: 32px;
-    height: 32px;
-    font-size: 16px;
+    top: 80px;
+    width: 28px;
+  }
+
+  .about-philosophy-section {
+    min-height: auto;
   }
 
   .about-area {
     flex-direction: column;
-    gap: 40px;
+    padding: 40px var(--margin) 0;
+  }
+
+  .portrait-container {
+    width: 100%;
+    height: 380px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .ink-loop-accent {
+    left: 50%;
+    transform: translateX(-55%);
+    width: 300px;
+    height: auto;
+    top: 0;
   }
 
   .portrait-blob {
-    width: 280px;
-    height: 360px;
-    margin: 0 auto;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 260px;
+    height: auto;
+    top: 20px;
   }
 
   .about-content {
-    padding-top: 0;
+    width: 100%;
+    padding-left: 0;
+    padding: 0 var(--margin);
   }
 
-  .about-content h2 {
-    font-size: 32px;
-  }
+  .about-content h2 { font-size: 32px; }
 
   .indent-1,
   .indent-2 {
     padding-left: 0;
   }
 
-  .vertical-accent-line {
+  .philosophy-area {
+    padding: 0 var(--margin);
+  }
+
+  .sage-bloom {
     display: none;
   }
 
-  .philosophy-area {
-    justify-content: flex-start;
+  .philosophy-content {
+    margin-left: 0;
+    padding-top: 60px;
+    width: 100%;
   }
 
-  .philosophy-content h2 {
-    font-size: 28px;
-  }
+  .philosophy-content h2 { font-size: 28px; }
 
   .services-section {
     padding: 60px var(--margin);
+    gap: 40px;
   }
 
-  .services-header h2 {
-    font-size: 32px;
+  .services-header h2 { font-size: 32px; }
+
+  .transition-footer-section {
+    aspect-ratio: auto;
+    height: auto;
   }
 
-  .transition-section {
-    height: 500px;
+  .transition-footer-bg {
+    position: relative;
+    height: auto;
+    max-height: 600px;
+    object-fit: cover;
+    object-position: bottom;
   }
+
+  .transition-quote {
+    left: var(--margin);
+    bottom: 80px;
+    top: auto;
+    font-size: 14px;
+  }
+
+  .footer-overlay {
+    position: relative;
+    height: auto;
+    padding: 60px var(--margin);
+    background: var(--forest-green);
+  }
+
+  .contact-title { font-size: 36px; }
 
   .button-row {
     flex-direction: column;
     gap: 16px;
+    width: 100%;
+  }
+
+  .cta-btn {
+    width: 100%;
   }
 
   .contact-info {
@@ -1041,10 +1051,5 @@ img {
 
   .footer-line {
     width: 100%;
-  }
-
-  .moon-glow,
-  .moon-core {
-    display: none;
   }
 }

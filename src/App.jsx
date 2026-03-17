@@ -3,28 +3,28 @@ import './App.css'
 function App() {
   return (
     <div className="ink-wash-site">
-      {/* Background atmospheric elements */}
-      <div className="background-layer">
-        <div className="sky-wash" />
-        <div className="moon-glow" />
-        <div className="moon-core" />
-        <div className="mist-band mist-1" />
-        <div className="mist-band mist-2" />
-        <div className="mountain mountain-far" />
-        <div className="mountain mountain-mid" />
-        <div className="mountain mountain-front" />
-        <div className="mountain-range-back" />
-        <div className="mountain-range-mid" />
-        <div className="mountain-range-front" />
-        <div className="mist-band-inline" />
-        <div className="ink-transition" />
-        <div className="water-wash-base" />
-        <div className="paper-grain" />
-      </div>
+      {/*
+        Background: exported directly from .pen file as a single image.
+        This is the full ink wash atmosphere (mountains, mist, moon, pine trees).
+        Total design height: 4654px at 1440px width.
+      */}
+      <img
+        className="ink-wash-bg"
+        src="/images/ink-wash-bg.png"
+        alt=""
+        aria-hidden="true"
+      />
+
+      {/* Paper grain texture overlay — exported from .pen */}
+      <div
+        className="paper-grain"
+        style={{ backgroundImage: 'url(/images/paper-grain.png)' }}
+        aria-hidden="true"
+      />
 
       {/* Content Layer */}
       <div className="content-layer">
-        {/* Navigation */}
+        {/* ─── Navigation ─── */}
         <nav className="nav-bar">
           <div className="logo">
             <span className="logo-text">JULIET EMMA</span>
@@ -34,26 +34,36 @@ function App() {
           <a href="#services" className="explore-btn">EXPLORE</a>
         </nav>
 
-        {/* Hero Section */}
+        {/* ─── Hero Section (0–950px) ─── */}
         <section className="hero-section">
           <h1 className="main-title">JULIET EMMA.</h1>
           <div className="center-divider" />
           <p className="hookline">
             Strategic Fashion Brand &amp; Marketing Consultant.
           </p>
-          <div className="red-seal" aria-hidden="true">印</div>
+          <img
+            className="red-seal"
+            src="/images/red-seal.png"
+            alt=""
+            aria-hidden="true"
+          />
         </section>
 
-        {/* About + Philosophy */}
+        {/* ─── About + Philosophy (950–2350px) ─── */}
         <section className="about-philosophy-section">
           <div className="about-area">
             <div className="portrait-container">
-              <div className="portrait-blob">
-                <img
-                  src="/images/portrait.jpeg"
-                  alt="Juliet Emma"
-                />
-              </div>
+              <img
+                className="ink-loop-accent"
+                src="/images/ink-loop-accent.png"
+                alt=""
+                aria-hidden="true"
+              />
+              <img
+                className="portrait-blob"
+                src="/images/portrait-blob.png"
+                alt="Juliet Emma"
+              />
             </div>
 
             <div className="about-content">
@@ -61,7 +71,7 @@ function App() {
                 <h2>About</h2>
                 <span className="title-dot">.</span>
               </div>
-              <div className="section-divider" />
+              <div className="section-divider" style={{ width: 60 }} />
               <p>
                 Juliet Emma is a brand strategist and creative director with a
                 deep passion for fashion. With over a decade of experience
@@ -90,12 +100,18 @@ function App() {
           <div className="vertical-accent-line" />
 
           <div className="philosophy-area">
+            <img
+              className="sage-bloom"
+              src="/images/sage-bloom.png"
+              alt=""
+              aria-hidden="true"
+            />
             <div className="philosophy-content">
               <div className="section-title">
                 <h2>Philosophy</h2>
                 <span className="title-dot">.</span>
               </div>
-              <div className="section-divider short" />
+              <div className="section-divider" style={{ width: 50 }} />
               <blockquote className="philosophy-quote">
                 &ldquo;Rooted in nature, refined by craft.&rdquo;
               </blockquote>
@@ -115,7 +131,7 @@ function App() {
           </div>
         </section>
 
-        {/* Services Section */}
+        {/* ─── Services (2350–3327px) ─── */}
         <section id="services" className="services-section">
           <div className="services-header">
             <div className="section-title centered">
@@ -131,10 +147,7 @@ function App() {
           <div className="cards-container">
             <article className="service-card">
               <div className="card-image">
-                <img
-                  src="/images/generated-1773723286532.png"
-                  alt="Roots package — ink wash landscape"
-                />
+                <img src="/images/generated-1773723286532.png" alt="Roots" />
               </div>
               <div className="card-content">
                 <span className="tier-label">FOUNDATION</span>
@@ -145,21 +158,10 @@ function App() {
                 <div className="card-divider" />
                 <p className="tagline">Plant the seed.</p>
                 <ul className="features">
-                  <li>
-                    <span className="dash">—</span> Brand positioning &amp;
-                    identity
-                  </li>
-                  <li>
-                    <span className="dash">—</span> Visual language &amp; design
-                    system
-                  </li>
-                  <li>
-                    <span className="dash">—</span> Brand voice &amp; messaging
-                  </li>
-                  <li>
-                    <span className="dash">—</span> Market &amp; competitor
-                    research
-                  </li>
+                  <li><span className="dash">—</span> Brand positioning &amp; identity</li>
+                  <li><span className="dash">—</span> Visual language &amp; design system</li>
+                  <li><span className="dash">—</span> Brand voice &amp; messaging</li>
+                  <li><span className="dash">—</span> Market &amp; competitor research</li>
                 </ul>
                 <button className="cta-btn primary">EXPLORE ROOTS</button>
               </div>
@@ -167,10 +169,7 @@ function App() {
 
             <article className="service-card">
               <div className="card-image">
-                <img
-                  src="/images/generated-1773723308861.png"
-                  alt="Growth package — ink wash bamboo"
-                />
+                <img src="/images/generated-1773723308861.png" alt="Growth" />
               </div>
               <div className="card-content">
                 <span className="tier-label">SIGNATURE</span>
@@ -181,26 +180,12 @@ function App() {
                 <div className="card-divider" />
                 <p className="tagline">Cultivate momentum.</p>
                 <ul className="features">
-                  <li>
-                    <span className="dash">—</span> Everything in Roots
-                  </li>
-                  <li>
-                    <span className="dash">—</span> Marketing strategy &amp;
-                    planning
-                  </li>
-                  <li>
-                    <span className="dash">—</span> Campaign development
-                  </li>
-                  <li>
-                    <span className="dash">—</span> Social media direction
-                  </li>
-                  <li>
-                    <span className="dash">—</span> Content strategy &amp;
-                    editorial
-                  </li>
-                  <li>
-                    <span className="dash">—</span> Performance analytics
-                  </li>
+                  <li><span className="dash">—</span> Everything in Roots</li>
+                  <li><span className="dash">—</span> Marketing strategy &amp; planning</li>
+                  <li><span className="dash">—</span> Campaign development</li>
+                  <li><span className="dash">—</span> Social media direction</li>
+                  <li><span className="dash">—</span> Content strategy &amp; editorial</li>
+                  <li><span className="dash">—</span> Performance analytics</li>
                 </ul>
                 <button className="cta-btn primary">EXPLORE GROWTH</button>
               </div>
@@ -208,10 +193,7 @@ function App() {
 
             <article className="service-card">
               <div className="card-image">
-                <img
-                  src="/images/generated-1773723339358.png"
-                  alt="Canopy package — ink wash forest"
-                />
+                <img src="/images/generated-1773723339358.png" alt="Canopy" />
               </div>
               <div className="card-content">
                 <span className="tier-label">ATELIER</span>
@@ -222,26 +204,12 @@ function App() {
                 <div className="card-divider" />
                 <p className="tagline">Full creative vision.</p>
                 <ul className="features">
-                  <li>
-                    <span className="dash">—</span> Everything in Growth
-                  </li>
-                  <li>
-                    <span className="dash">—</span> Art direction &amp; visual
-                    narrative
-                  </li>
-                  <li>
-                    <span className="dash">—</span> Photoshoots &amp; lookbooks
-                  </li>
-                  <li>
-                    <span className="dash">—</span> Campaign visual production
-                  </li>
-                  <li>
-                    <span className="dash">—</span> Ongoing brand guardianship
-                  </li>
-                  <li>
-                    <span className="dash">—</span> Seasonal collection
-                    direction
-                  </li>
+                  <li><span className="dash">—</span> Everything in Growth</li>
+                  <li><span className="dash">—</span> Art direction &amp; visual narrative</li>
+                  <li><span className="dash">—</span> Photoshoots &amp; lookbooks</li>
+                  <li><span className="dash">—</span> Campaign visual production</li>
+                  <li><span className="dash">—</span> Ongoing brand guardianship</li>
+                  <li><span className="dash">—</span> Seasonal collection direction</li>
                 </ul>
                 <button className="cta-btn primary">EXPLORE CANOPY</button>
               </div>
@@ -249,51 +217,57 @@ function App() {
           </div>
         </section>
 
-        {/* Transition + Footer */}
-        <section className="transition-section">
-          <div className="gradient-transition" />
+        {/* ─── Transition + Footer (3120–4656px) ───
+             Exported as a single image with gradient, birds, blooms,
+             then content overlaid on top */}
+        <section className="transition-footer-section">
+          <img
+            className="transition-footer-bg"
+            src="/images/transition-footer.png"
+            alt=""
+            aria-hidden="true"
+          />
+
+          {/* Transition text overlay */}
           <p className="transition-quote">Follow the thread.</p>
+
+          {/* Footer content overlaid on the exported bg */}
+          <footer className="footer-overlay">
+            <div className="footer-content">
+              <div className="section-title centered">
+                <h2 className="contact-title">Contact</h2>
+                <span className="title-dot sage">.</span>
+              </div>
+              <div className="contact-divider" />
+              <p className="contact-body">
+                Ready to elevate your brand? Let&rsquo;s start a conversation.
+              </p>
+              <div className="button-row">
+                <a
+                  href="mailto:hello@julietemma.com"
+                  className="cta-btn ghost-light"
+                >
+                  GET IN TOUCH
+                </a>
+                <button className="cta-btn ghost-sage">VIEW WORK</button>
+              </div>
+              <div className="contact-info">
+                <span>hello@julietemma.com</span>
+                <span className="separator">·</span>
+                <span>Auckland, New Zealand</span>
+                <span className="separator">·</span>
+                <span>@julietemma</span>
+              </div>
+              <div className="footer-line" />
+              <p className="copyright">
+                © 2026 JULIET EMMA. All rights reserved.
+              </p>
+            </div>
+            <span className="calligraphy-accent" aria-hidden="true">
+              水墨
+            </span>
+          </footer>
         </section>
-
-        <footer className="footer">
-          <div className="footer-blooms" aria-hidden="true">
-            <div className="footer-bloom bloom-1" />
-            <div className="footer-bloom bloom-2" />
-            <div className="footer-bloom bloom-3" />
-          </div>
-
-          <div className="footer-content">
-            <div className="section-title centered">
-              <h2 className="contact-title">Contact</h2>
-              <span className="title-dot sage">.</span>
-            </div>
-            <div className="contact-divider" />
-            <p className="contact-body">
-              Ready to elevate your brand? Let&rsquo;s start a conversation.
-            </p>
-            <div className="button-row">
-              <a href="mailto:hello@julietemma.com" className="cta-btn ghost-light">
-                GET IN TOUCH
-              </a>
-              <button className="cta-btn ghost-sage">VIEW WORK</button>
-            </div>
-            <div className="contact-info">
-              <span>hello@julietemma.com</span>
-              <span className="separator">·</span>
-              <span>Auckland, New Zealand</span>
-              <span className="separator">·</span>
-              <span>@julietemma</span>
-            </div>
-            <div className="footer-line" />
-            <p className="copyright">
-              © 2026 JULIET EMMA. All rights reserved.
-            </p>
-          </div>
-
-          <span className="calligraphy-accent" aria-hidden="true">
-            水墨
-          </span>
-        </footer>
       </div>
     </div>
   )
