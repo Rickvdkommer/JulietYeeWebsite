@@ -217,57 +217,57 @@ function App() {
           </div>
         </section>
 
-        {/* ─── Transition + Footer (3120–4656px) ───
-             Exported as a single image with gradient, birds, blooms,
-             then content overlaid on top */}
-        <section className="transition-footer-section">
+        {/* ─── Transition Gradient ───
+             Exported from EV1En: 1440×900 gradient from paper to forest-green.
+             No text baked in — just the gradient. */}
+        <section className="transition-section">
           <img
-            className="transition-footer-bg"
-            src="/images/transition-footer.png"
+            className="transition-gradient-bg"
+            src="/images/transition-gradient.png"
             alt=""
             aria-hidden="true"
           />
-
-          {/* Transition text overlay */}
           <p className="transition-quote">Follow the thread.</p>
-
-          {/* Footer content overlaid on the exported bg */}
-          <footer className="footer-overlay">
-            <div className="footer-content">
-              <div className="section-title centered">
-                <h2 className="contact-title">Contact</h2>
-                <span className="title-dot sage">.</span>
-              </div>
-              <div className="contact-divider" />
-              <p className="contact-body">
-                Ready to elevate your brand? Let&rsquo;s start a conversation.
-              </p>
-              <div className="button-row">
-                <a
-                  href="mailto:hello@julietemma.com"
-                  className="cta-btn ghost-light"
-                >
-                  GET IN TOUCH
-                </a>
-                <button className="cta-btn ghost-sage">VIEW WORK</button>
-              </div>
-              <div className="contact-info">
-                <span>hello@julietemma.com</span>
-                <span className="separator">·</span>
-                <span>Auckland, New Zealand</span>
-                <span className="separator">·</span>
-                <span>@julietemma</span>
-              </div>
-              <div className="footer-line" />
-              <p className="copyright">
-                © 2026 JULIET EMMA. All rights reserved.
-              </p>
-            </div>
-            <span className="calligraphy-accent" aria-hidden="true">
-              水墨
-            </span>
-          </footer>
         </section>
+
+        {/* ─── Footer ───
+             Background color matches bottom of transition gradient (#1B3022).
+             All text is HTML — no baked-in image text. */}
+        <footer className="footer">
+          <div className="footer-content">
+            <div className="section-title centered">
+              <h2 className="contact-title">Contact</h2>
+              <span className="title-dot sage">.</span>
+            </div>
+            <div className="contact-divider" />
+            <p className="contact-body">
+              Ready to elevate your brand? Let&rsquo;s start a conversation.
+            </p>
+            <div className="button-row">
+              <a
+                href="mailto:hello@julietemma.com"
+                className="cta-btn ghost-light"
+              >
+                GET IN TOUCH
+              </a>
+              <button className="cta-btn ghost-sage">VIEW WORK</button>
+            </div>
+            <div className="contact-info">
+              <span>hello@julietemma.com</span>
+              <span className="separator">·</span>
+              <span>Auckland, New Zealand</span>
+              <span className="separator">·</span>
+              <span>@julietemma</span>
+            </div>
+            <div className="footer-line" />
+            <p className="copyright">
+              © 2026 JULIET EMMA. All rights reserved.
+            </p>
+          </div>
+          <span className="calligraphy-accent" aria-hidden="true">
+            水墨
+          </span>
+        </footer>
       </div>
     </div>
   )
