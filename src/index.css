@@ -530,12 +530,18 @@ img {
   object-fit: cover;
 }
 
-/* Card content: padding [28, 24], gap 16 */
+/* Card content: padding [28, 24], gap 16. flex:1 pushes button to bottom. */
 .card-content {
   display: flex;
   flex-direction: column;
   gap: 16px;
   padding: 28px 24px;
+  flex: 1;
+}
+
+/* Push CTA button to the bottom of the card */
+.card-content .cta-btn {
+  margin-top: auto;
 }
 
 /* Tier label: Inter 11px/500, letter-spacing 4, fill #A3B18A */
@@ -701,7 +707,7 @@ img {
 .footer {
   position: relative;
   background: var(--forest-green);
-  padding: 80px var(--margin) 60px;
+  padding: 50px var(--margin) 40px;
   overflow: hidden;
 }
 
@@ -709,7 +715,7 @@ img {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 40px;
+  gap: 28px;
   width: 1200px;
   max-width: calc(100% - 48px);
 }
